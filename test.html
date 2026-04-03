@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razorpay Test - Snaxify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #FF6B35, #FF8E72);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #FF6B35;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .status-card {
+            background: #f5f7fa;
+            border-left: 4px solid #FF6B35;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        .status-item:last-child {
+            margin-bottom: 0;
+        }
+        .status-icon {
+            font-size: 24px;
+            margin-right: 12px;
+            min-width: 30px;
+        }
+        .status-text {
+            flex: 1;
+        }
+        .status-value {
+            font-weight: 600;
+            color: #333;
+        }
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B35, #E55A24);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-secondary {
+            background: #e8f5e9;
+            color: #00a86b;
+        }
+        .btn-secondary:hover {
+            background: #00a86b;
+            color: white;
+        }
+        .console-output {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+        .console-line {
+            margin-bottom: 5px;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .log-info {
+            color: #87ceeb;
+        }
+        .log-success {
+            color: #00ff00;
+        }
+        .log-error {
+            color: #ff6b6b;
+        }
+        .log-warning {
+            color: #ffd700;
+        }
+        .card-section {
+            margin-bottom: 20px;
+        }
+        .card-title {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #0084ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #0d47a1;
+        }
+        .loader {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border: 2px solid #FF6B35;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍟 Snaxify Razorpay Test</h1>
+        <p class="subtitle">Diagnostic tool for payment integration</p>
+
+        <!-- Status Section -->
+        <div class="status-card">
+            <div class="card-title">📊 System Status</div>
+            
+            <div class="status-item">
+                <span class="status-icon">🌐</span>
+                <span class="status-text">
+                    Network Connection
+                    <div class="status-value" id="networkStatus">Checking...</div>
+                </span>
+            </div>
+
+            <div class="status-item">
+                <span class="status-icon">📦</span>
+                <span class="status-text">
+                    Razorpay Script
+                    <div class="status-value" id="scriptStatus">Not loaded</div>
+                </span>
+            </div>
+
+            <div class="status-item">
+                <span class="status-icon">🔑</span>
+                <span class="status-text">
+                    Razorpay Object
+                    <div class="status-value" id="razorpayStatus">Not found</div>
+                </span>
+            </div>
+
+            <div class="status-item">
+                <span class="status-icon">💾</span>
+                <span class="status-text">
+                    localStorage
+                    <div class="status-value" id="storageStatus">Checking...</div>
+                </span>
+            </div>
+        </div>
+
+        <!-- Console Output -->
+        <div class="card-section">
+            <div class="card-title">📜 Console Logs</div>
+            <div class="console-output" id="console"></div>
+        </div>
+
+        <!-- Test Amount -->
+        <div class="card-section">
+            <div class="card-title">💳 Test Payment Amount</div>
+            <input type="number" id="amount" value="100" min="1" max="1000000" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.95rem;">
+            <small style="color: #999; margin-top: 5px; display: block;">Enter amount in rupees (₹)</small>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+            <button class="btn-secondary" onclick="loadRazorpay()">
+                <span id="loadBtnText">Load Razorpay</span>
+            </button>
+            <button class="btn-primary" id="paymentBtn" onclick="testPayment()" disabled>
+                Test Payment
+            </button>
+        </div>
+
+        <button class="btn-secondary" style="width: 100%; margin-top: 12px;" onclick="clearLogs()">
+            Clear Logs
+        </button>
+
+        <!-- Info Box -->
+        <div class="info-box">
+            ℹ️ This tool helps diagnose Razorpay integration issues. Click "Load Razorpay" first, then "Test Payment" to simulate a payment. Check the console logs for any errors.
+        </div>
+    </div>
+
+    <script>
+        const MAX_LOGS = 50;
+        let logs = [];
+
+        function addLog(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            logs.push({ message, type, timestamp });
+            
+            if (logs.length > MAX_LOGS) {
+                logs.shift();
+            }
+            
+            renderLogs();
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+
+        function renderLogs() {
+            const consoleEl = document.getElementById('console');
+            consoleEl.innerHTML = logs.map(log => `
+                <div class="console-line log-${log.type}">
+                [${log.timestamp}] ${log.message}
+                </div>
+            `).join('');
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        function clearLogs() {
+            logs = [];
+            renderLogs();
+        }
+
+        // Check initial status
+        function checkStatus() {
+            // Network check
+            fetch('https://www.google.com/favicon.ico', { mode: 'no-cors' })
+                .then(() => {
+                    document.getElementById('networkStatus').textContent = '✓ Connected';
+                    addLog('✓ Network is connected', 'success');
+                })
+                .catch(() => {
+                    document.getElementById('networkStatus').textContent = '✗ No connection';
+                    addLog('✗ No internet connection detected', 'error');
+                });
+
+            // localStorage check
+            try {
+                localStorage.setItem('_test', 'test');
+                localStorage.removeItem('_test');
+                document.getElementById('storageStatus').textContent = '✓ Available';
+                addLog('✓ localStorage is available', 'success');
+            } catch (e) {
+                document.getElementById('storageStatus').textContent = '✗ Not available';
+                addLog('✗ localStorage not available (private browsing?)', 'error');
+            }
+        }
+
+        // Load Razorpay
+        function loadRazorpay() {
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loader"></span> Loading...';
+
+            addLog('Attempting to load Razorpay from CDN...', 'info');
+
+            const script = document.createElement('script');
+            script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+            script.async = true;
+
+            script.onload = function() {
+                addLog('✓ Razorpay script loaded successfully', 'success');
+                document.getElementById('scriptStatus').textContent = '✓ Loaded';
+                
+                setTimeout(() => {
+                    if (typeof window.Razorpay !== 'undefined') {
+                        addLog('✓ Razorpay object available on window', 'success');
+                        document.getElementById('razorpayStatus').textContent = '✓ Available';
+                        document.getElementById('paymentBtn').disabled = false;
+                        btn.textContent = '✓ Loaded';
+                    } else {
+                        addLog('✗ Razorpay object not found after script load', 'error');
+                        document.getElementById('razorpayStatus').textContent = '✗ Not available';
+                        btn.textContent = originalText;
+                        btn.disabled = false;
+                    }
+                }, 500);
+            };
+
+            script.onerror = function() {
+                addLog('✗ Failed to load Razorpay script from CDN', 'error');
+                addLog('Check: 1) Internet connection 2) Ad blocker 3) Firewall', 'warning');
+                document.getElementById('scriptStatus').textContent = '✗ Failed to load';
+                btn.textContent = originalText;
+                btn.disabled = false;
+            };
+
+            document.head.appendChild(script);
+        }
+
+        // Test payment
+        function testPayment() {
+            if (typeof window.Razorpay === 'undefined') {
+                addLog('✗ Razorpay not loaded. Click "Load Razorpay" first.', 'error');
+                return;
+            }
+
+            const amount = parseInt(document.getElementById('amount').value);
+            if (amount < 1) {
+                addLog('✗ Invalid amount', 'error');
+                return;
+            }
+
+            addLog(`Initiating test payment for ₹${amount}`, 'info');
+
+            // Get the key from PaymentManager (which should be updated with actual key)
+            const testKey = PaymentManager.razorpayKeyId || 'rzp_test_1234567890abcd';
+            
+            // Check if using default placeholder key
+            if (testKey === 'rzp_test_1234567890abcd') {
+                addLog('⚠️ WARNING: Using placeholder test key!', 'warning');
+                addLog('Update PaymentManager.razorpayKeyId with your actual Razorpay test key', 'warning');
+                addLog('Get key from: https://razorpay.com → Settings → API Keys', 'warning');
+                addLog('Then update: js/utils/payment.js line 7', 'warning');
+                alert('⚠️ Using placeholder test key!\n\nUpdate your actual key:\n1. Get from razorpay.com\n2. Update js/utils/payment.js line 7\n3. Refresh page\n4. Try again');
+                return;
+            }
+
+            addLog(`Using test key: ${testKey.substring(0, 20)}...`, 'info');
+
+            const options = {
+                key: 'rzp_live_SYMuDN0wBgKxDV', // Your working live key
+                amount: amount * 100, // Convert to paise
+                currency: 'INR',
+                name: 'Snaxify Test',
+                description: 'Test Payment',
+                handler: function(response) {
+                    addLog(`✓ Payment successful!`, 'success');
+                    addLog(`Payment ID: ${response.razorpay_payment_id}`, 'success');
+                    addLog(`Order ID: ${response.razorpay_order_id}`, 'success');
+                    alert('✓ Test payment successful!\n\nPayment ID: ' + response.razorpay_payment_id);
+                },
+                modal: {
+                    ondismiss: function() {
+                        addLog('User closed payment modal', 'warning');
+                    },
+                    escape: true,
+                    backdropclose: true
+                },
+                theme: {
+                    color: '#FF6B35'
+                },
+                retry: {
+                    enabled: true,
+                    max_count: 1
+                }
+            };
+
+            try {
+                addLog('Creating Razorpay instance...', 'info');
+                addLog(`Key format check: ${testKey.startsWith('rzp_test_') ? '✓ Valid format' : '✗ Invalid format'}`, 'info');
+                
+                const rzp = new window.Razorpay(options);
+                addLog('✓ Razorpay instance created successfully', 'success');
+                addLog('Opening payment modal...', 'info');
+                
+                rzp.open();
+                addLog('✓ Modal open() called', 'success');
+            } catch (error) {
+                addLog(`✗ Error opening modal: ${error.message}`, 'error');
+                addLog(`Error type: ${error.name}`, 'error');
+                addLog(`Full error: ${error.toString()}`, 'error');
+                
+                if (error.message.includes('key')) {
+                    addLog('ERROR: Invalid or placeholder key detected!', 'error');
+                    addLog('ACTION: Update js/utils/payment.js with your real test key', 'error');
+                }
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            addLog('Page loaded, checking status...', 'info');
+            checkStatus();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && document.getElementById('amount').value) {
+                if (!document.getElementById('paymentBtn').disabled) {
+                    testPayment();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snaxify - Quick Snacks Delivery</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section">
+                <div class="logo">
+                    <span class="logo-icon">🍟</span>
+                    <span class="logo-text">Snaxify</span>
+                </div>
+            </div>
+            <div class="nav-center">
+                <div class="location-display">
+                    <span class="location-icon">📍</span>
+                    <span id="locationText">Select Location</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="cart-btn" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="admin-btn" id="adminLoginBtn">👤</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search & Filter Bar -->
+    <div class="search-section">
+        <div class="search-container">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Search snacks, drinks, food..."
+            >
+            <button class="search-btn">🔍</button>
+        </div>
+        <div class="filter-chips">
+            <button class="filter-chip active" data-category="all">All</button>
+            <button class="filter-chip" data-category="snacks">Snacks</button>
+            <button class="filter-chip" data-category="drinks">Drinks</button>
+            <button class="filter-chip" data-category="sweets">Sweets</button>
+            <button class="filter-chip" data-category="meals">Meals</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Quick Snacks, <span class="highlight">Quick Delivery</span></h1>
+            <p class="hero-subtitle">Get your favorite snacks delivered in <span class="highlight-text">15 minutes</span></p>
+            <div class="hero-badges">
+                <div class="badge">⚡ Lightning Fast</div>
+                <div class="badge">✨ Fresh Quality</div>
+                <div class="badge">🎁 Amazing Deals</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Carousel -->
+    <section class="promotions">
+        <div class="carousel-container">
+            <div class="carousel-scroll">
+                <div class="promo-card" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E72 100%);">
+                    <h3>WELCOME50</h3>
+                    <p>50% off on first order</p>
+                </div>
+                <div class="promo-card" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);">
+                    <h3>FREESHIP</h3>
+                    <p>Free delivery above ₹200</p>
+                </div>
+                <div class="promo-card" style="background: linear-gradient(135deg, #F9D56E 0%, #F0C674 100%);">
+                    <h3>SWEET20</h3>
+                    <p>₹20 off on sweets</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="section-title">
+            <h2>Popular Items</h2>
+            <p class="section-subtitle">Handpicked fresh snacks just for you</p>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Quick Add Modal -->
+    <div class="modal" id="quickAddModal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <div class="product-detail">
+                <div class="product-image">
+                    <img id="modalProductImage" src="" alt="Product">
+                </div>
+                <div class="product-info">
+                    <h2 id="modalProductName"></h2>
+                    <p id="modalProductDescription" class="product-description"></p>
+                    
+                    <div class="price-section">
+                        <span id="modalProductPrice" class="price"></span>
+                        <span id="modalProductDiscount" class="discount"></span>
+                    </div>
+
+                    <div class="availability-badge" id="availabilityBadge"></div>
+
+                    <div class="quantity-selector">
+                        <button class="qty-btn minus">−</button>
+                        <input type="number" class="qty-input" value="1" min="1">
+                        <button class="qty-btn plus">+</button>
+                    </div>
+
+                    <button class="add-to-cart-btn" id="addToCartModalBtn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart">×</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be rendered here -->
+        </div>
+        <div class="cart-empty" id="cartEmpty">
+            <p>🛒 Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="coupon-section">
+                <input 
+                    type="text" 
+                    id="couponInput" 
+                    class="coupon-input" 
+                    placeholder="Enter coupon code"
+                >
+                <button id="applyCouponBtn" class="apply-coupon-btn">Apply</button>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row discount-row" id="discountRow" style="display:none;">
+                    <span>Discount</span>
+                    <span id="discountAmount" class="discount-text">-₹0</span>
+                </div>
+                <div class="summary-row delivery-row">
+                    <span>Delivery</span>
+                    <span id="deliveryCharge">₹0</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span id="totalAmount">₹0</span>
+                </div>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content checkout-modal">
+            <button class="modal-close">×</button>
+            <h2>Delivery Details</h2>
+            
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>Room / Apartment No. *</label>
+                    <input type="text" id="roomNumber" required placeholder="e.g., A-101">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phoneNumber" required placeholder="10-digit number" pattern="[0-9]{10}">
+                </div>
+
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="customerName" placeholder="Your name (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label>Special Instructions</label>
+                    <textarea id="specialInstructions" placeholder="Any special requests? (optional)"></textarea>
+                </div>
+
+                <div class="order-summary-checkout">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="checkoutSubtotal">₹0</span>
+                    </div>
+                    <div class="summary-row discount-row" id="checkoutDiscountRow" style="display:none;">
+                        <span>Discount</span>
+                        <span id="checkoutDiscountAmount">-₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <span id="checkoutDeliveryCharge">₹0</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Total Amount</span>
+                        <span id="checkoutTotalAmount">₹0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="payment-btn" id="paymentBtn">
+                    Proceed to Payment
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">✓</div>
+            <h2>Order Confirmed!</h2>
+            <p>Your order has been placed successfully. We'll deliver your order soon.</p>
+            <div class="order-id-box">
+                <p class="label">Order ID:</p>
+                <p class="order-id" id="orderIdDisplay"></p>
+            </div>
+            <p class="delivery-message">📍 You'll receive a WhatsApp notification with your invoice and delivery details shortly.</p>
+            <button class="continue-btn" id="continueShoppingBtn">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="js/data/products.js"></script>
+    <script src="js/data/coupons.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/utils/payment.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

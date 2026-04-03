@@ -1,0 +1,10 @@
+
+> snaxify@1.0.0 start
+> node server.js
+
+
+🍟 Snaxify Server is running on port 3001
+📍 Server: http://localhost:3001
+🔐 Using Razorpay Key: rzp_live_S...
+📊 Data stored in: /home/Photon/Code/files/data
+

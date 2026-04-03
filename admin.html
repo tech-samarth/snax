@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snaxify Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-title">🍟 Snaxify Admin</h1>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-section="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#" class="nav-link" data-section="orders">
+                <span class="nav-icon">📦</span>
+                <span class="nav-text">Orders</span>
+            </a>
+            <a href="#" class="nav-link" data-section="products">
+                <span class="nav-icon">🛍️</span>
+                <span class="nav-text">Products</span>
+            </a>
+            <a href="#" class="nav-link" data-section="coupons">
+                <span class="nav-icon">🎟️</span>
+                <span class="nav-text">Coupons</span>
+            </a>
+            <a href="#" class="nav-link" data-section="customers">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Customers</span>
+            </a>
+            <a href="#" class="nav-link" data-section="analytics">
+                <span class="nav-icon">📈</span>
+                <span class="nav-text">Analytics</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button id="logoutBtn" class="logout-btn">
+                <span class="nav-icon">🚪</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="text" id="adminSearch" placeholder="Search...">
+                    <button class="search-icon-btn">🔍</button>
+                </div>
+                <div class="user-menu">
+                    <span class="user-name">Admin</span>
+                    <div class="user-avatar">👤</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="content-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #FF6B35, #FF8E72);">📦</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Orders</p>
+                        <h3 class="stat-value" id="totalOrders">0</h3>
+                        <p class="stat-change" id="ordersChange">Today</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4ECDC4, #44A08D);">💰</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Revenue</p>
+                        <h3 class="stat-value" id="totalRevenue">₹0</h3>
+                        <p class="stat-change" id="revenueChange">This Month</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #F9D56E, #F0C674);">🛍️</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Products</p>
+                        <h3 class="stat-value" id="totalProducts">0</h3>
+                        <p class="stat-change">Available</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #FF6B9D, #C44569);">👥</div>
+                    <div class="stat-content">
+                        <p class="stat-label">Total Customers</p>
+                        <h3 class="stat-value" id="totalCustomers">0</h3>
+                        <p class="stat-change">Unique</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Recent Orders</h3>
+                    <div id="recentOrdersList" class="orders-list">
+                        <!-- Recent orders will be populated here -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="action-btn" id="addProductBtn">
+                            <span>➕</span>
+                            <span>Add Product</span>
+                        </button>
+                        <button class="action-btn" id="addCouponBtn">
+                            <span>🎟️</span>
+                            <span>Create Coupon</span>
+                        </button>
+                        <button class="action-btn" id="viewReportsBtn">
+                            <span>📊</span>
+                            <span>View Reports</span>
+                        </button>
+                        <button class="action-btn" id="exportDataBtn">
+                            <span>📥</span>
+                            <span>Export Data</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Orders Section -->
+        <section id="ordersSection" class="content-section">
+            <div class="section-header">
+                <h3>All Orders</h3>
+                <div class="section-controls">
+                    <select id="orderStatusFilter" class="filter-select">
+                        <option value="all">All Status</option>
+                        <option value="pending_payment">Pending Payment</option>
+                        <option value="payment_confirmed">Confirmed</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="out_for_delivery">Out for Delivery</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <button class="export-btn" id="exportOrdersBtn">📥 Export</button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Orders will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="productsSection" class="content-section">
+            <div class="section-header">
+                <h3>Manage Products</h3>
+                <button class="primary-btn" id="addNewProductBtn">+ Add Product</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Products will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Coupons Section -->
+        <section id="couponsSection" class="content-section">
+            <div class="section-header">
+                <h3>Manage Coupons</h3>
+                <button class="primary-btn" id="addNewCouponBtn">+ Add Coupon</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="couponsTable">
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Type</th>
+                            <th>Value</th>
+                            <th>Usage</th>
+                            <th>Valid Till</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="couponsTableBody">
+                        <!-- Coupons will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Customers Section -->
+        <section id="customersSection" class="content-section">
+            <div class="section-header">
+                <h3>Customers</h3>
+                <div class="section-controls">
+                    <input type="text" id="customerSearch" placeholder="Search customers..." class="search-input">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table" id="customersTable">
+                    <thead>
+                        <tr>
+                            <th>Phone</th>
+                            <th>Name</th>
+                            <th>Orders</th>
+                            <th>Total Spent</th>
+                            <th>Last Order</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                        <!-- Customers will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analyticsSection" class="content-section">
+            <div class="section-header">
+                <h3>Analytics & Reports</h3>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="card">
+                    <h4>Sales Overview (Last 7 Days)</h4>
+                    <div id="salesChart" class="chart-placeholder">
+                        📊 Sales chart will be displayed here
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Top Products</h4>
+                    <div id="topProductsList" class="top-items-list">
+                        <!-- Top products will be listed here -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Payment Methods</h4>
+                    <div id="paymentMethodsChart" class="chart-placeholder">
+                        💳 Payment methods breakdown
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4>Hourly Orders</h4>
+                    <div id="hourlyOrdersChart" class="chart-placeholder">
+                        ⏰ Hourly distribution
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Product Form Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <h2 id="productModalTitle">Add Product</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="productName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="productCategory" required>
+                            <option value="snacks">Snacks</option>
+                            <option value="meals">Meals</option>
+                            <option value="drinks">Drinks</option>
+                            <option value="sweets">Sweets</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price (₹) *</label>
+                        <input type="number" id="productPrice" required min="0">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Original Price (₹)</label>
+                        <input type="number" id="productOriginalPrice" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stock Quantity *</label>
+                        <input type="number" id="productQuantity" required min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="productImage">
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="productAvailable" checked>
+                    <label>Available</label>
+                </div>
+
+                <button type="submit" class="primary-btn">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Coupon Form Modal -->
+    <div id="couponModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <h2 id="couponModalTitle">Add Coupon</h2>
+            <form id="couponForm">
+                <div class="form-group">
+                    <label>Coupon Code *</label>
+                    <input type="text" id="couponCode" required placeholder="e.g., WELCOME50">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Type *</label>
+                        <select id="couponType" required onchange="updateCouponFields()">
+                            <option value="percentage">Percentage Discount</option>
+                            <option value="product">Product Specific</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Discount Value *</label>
+                        <input type="number" id="couponValue" required min="0">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Min Order Value (₹)</label>
+                        <input type="number" id="couponMinOrder" min="0" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Max Discount (₹)</label>
+                        <input type="number" id="couponMaxDiscount" min="0">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Valid Till *</label>
+                        <input type="date" id="couponValidTill" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Usage Limit</label>
+                        <input type="number" id="couponUsageLimit" min="0" value="1000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="couponDescription" rows="2"></textarea>
+                </div>
+
+                <button type="submit" class="primary-btn">Save Coupon</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content order-modal">
+            <button class="modal-close">×</button>
+            <h2>Order Details</h2>
+            <div id="orderDetailsContent">
+                <!-- Order details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="adminOverlay" class="overlay"></div>
+
+    <script src="js/data/products.js"></script>
+    <script src="js/data/coupons.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
